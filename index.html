@@ -979,48 +979,7 @@ if (state.activeTab === 'files') {
     </div>
   `;
 }
-        const filesList = content && content.files ? content.files : [];
-        tabContentHtml = `
-          <div class="space-y-4">
-            ${
-              filesList.length > 0
-                ? filesList.map(file => `
-                    <div class="bg-cardBg border border-hairline rounded-2xl p-5 sm:p-6 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                      <div class="flex items-start gap-3.5">
-                        <div class="w-11 h-11 rounded-xl bg-terracottaSoft text-terracotta flex items-center justify-center flex-shrink-0 font-semibold text-xs">
-                          ${file.type.includes('Presentation') ? 'SLIDES' : 'PDF'}
-                        </div>
-                        <div>
-                          <h3 class="text-lg sm:text-xl font-semibold text-forest">${file.title}</h3>
-                          <p class="text-xs text-inkMuted mt-0.5">${file.type} • Folder path: <code class="bg-pressed px-1.5 py-0.5 rounded text-ink">${file.path}</code></p>
-                        </div>
-                      </div>
-                      <a
-                        href="${file.path}"
-                        target="_blank"
-                        rel="noopener"
-                        class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-forest text-parchment text-sm font-medium hover:bg-forestSoft transition-colors flex-shrink-0"
-                      >
-                        <span>Open / Download</span>
-                        <span>↗</span>
-                      </a>
-                    </div>
-                  `).join('')
-                : ''
-            }
 
-            <!-- Folder Guide Card for D:\cloudflare website -->
-            <div class="bg-pressed/80 border border-hairline rounded-2xl p-6">
-              <h3 class="text-xl font-semibold text-forest">How to Attach Files to This Chapter</h3>
-              <p class="mt-1.5 text-sm text-inkMuted leading-relaxed">
-                Place your PDF notes inside <code class="bg-cardBg px-1.5 py-0.5 rounded border border-hairline text-ink">D:\cloudflare website\pdfs\${subject.folder}\</code>
-                or presentations inside <code class="bg-cardBg px-1.5 py-0.5 rounded border border-hairline text-ink">D:\cloudflare website\presentations\${subject.folder}\</code>,
-                then re-upload your folder to Cloudflare Pages.
-              </p>
-            </div>
-          </div>
-        `;
-      }
 
       // Tab 3: Practice Exercises
       if (state.activeTab === 'exercises') {
