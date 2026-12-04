@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jamil's Learning Grove — A Quiet Digital Library</title>
+
+  <!-- Google Fonts: Classic Literary Serif + Clean Readable Sans-Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: '#F7F3EA',
+            pressed: '#EFE8D8',
+            forest: '#23382C',
+            forestSoft: '#344F40',
+            ink: '#2B241D',
+            inkMuted: '#63584C',
+            terracotta: '#B86B4B',
+            terracottaSoft: '#F3E5DD',
+            hairline: '#DDD3C0',
+            cardBg: '#FCF9F2'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 6px 24px -6px rgba(43, 36, 29, 0.07)',
+            hover: '0 14px 32px -8px rgba(35, 56, 44, 0.13)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Smooth scrolling and refined typography defaults */
+    html {
+      scroll-behavior: smooth;
+      background-color: #F7F3EA;
+      color: #2B241D;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: #F7F3EA;
+      background-image: radial-gradient(rgba(35, 56, 44, 0.045) 1px, transparent 0);
+      background-size: 28px 28px;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .font-literary {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Gentle tactile card lift */
+    .library-card {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.25s ease;
+    }
+    .library-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 32px -8px rgba(35, 56, 44, 0.13);
+      border-color: #B86B4B;
+    }
+
+    /* Subtle page transition animation */
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .view-animate {
+      animation: fadeSlideIn 0.32s ease-out forwards;
+    }
+
+    /* Custom scrollbar for calm aesthetics */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #EFE8D8;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C7B9A1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #9E8E74;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-terracotta/20 selection:text-forest flex flex-col justify-between">
+
+  <!-- =========================================================
+       TOP NAVIGATION HEADER
+       ========================================================= -->
+  <header class="sticky top-0 z-30 bg-parchment/95 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand / Home Trigger -->
+      <button onclick="navigateHome()" class="flex items-center gap-3 text-left group focus:outline-none">
+        <div class="w-10 h-10 rounded-full bg-pressed border border-hairline flex items-center justify-center text-forest group-hover:border-terracotta transition-colors">
+          <!-- Pressed Botanical Leaf SVG -->
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-literary text-2xl font-semibold tracking-tight text-forest block leading-none">
+            Jamil's Learning Grove
+          </span>
+          <span class="text-xs text-inkMuted tracking-wide">A Quiet Digital Library</span>
+        </div>
+      </button>
+
+      <!-- Quick Subject Navigation Pills (Desktop & Tablet) -->
+      <nav aria-label="Primary Subjects" class="flex items-center gap-1.5 overflow-x-auto max-w-full py-1">
+        <button onclick="navigateHome()" id="nav-home" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors bg-forest text-parchment">
+          Home
+        </button>
+        <button onclick="openSubject('history')" id="nav-history" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium text-inkMuted hover:text-forest hover:bg-pressed transition-colors whitespace-nowrap">
+          History
+        </button>
+        <button onclick="openSubject('education')" id="nav-education" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium text-inkMuted hover:text-forest hover:bg-pressed transition-colors whitespace-nowrap">
+          Education
+        </button>
+        <button onclick="openSubject('grammar')" id="nav-grammar" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium text-inkMuted hover:text-forest hover:bg-pressed transition-colors whitespace-nowrap">
+          English Grammar
+        </button>
+        <button onclick="openSubject('net-paper-1')" id="nav-net-paper-1" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium text-inkMuted hover:text-forest hover:bg-pressed transition-colors whitespace-nowrap">
+          NET Paper - 1
+        </button>
+        <button onclick="openSubject('other-topics')" id="nav-other-topics" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium text-inkMuted hover:text-forest hover:bg-pressed transition-colors whitespace-nowrap">
+          Other Topics
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN CONTENT CONTAINER (3-LEVEL LIBRARY FLOW)
+       ========================================================= -->
+  <main id="app-root" class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <!-- Views are dynamically rendered here cleanly -->
+  </main>
+
+  <!-- =========================================================
+       CALM BOTANICAL FOOTER
+       ========================================================= -->
+  <footer class="border-t border-hairline bg-pressed/60 mt-14">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div class="flex items-center gap-2.5 text-forest">
+        <svg class="w-5 h-5 text-terracotta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M12 22v-9" stroke-linecap="round"/>
+          <path d="M12 13c-3.5 0-6-2.5-6-6 3.5 0 6 2.5 6 6Z"/>
+          <path d="M12 10c3.5 0 6-2.5 6-6-3.5 0-6 2.5-6 6Z"/>
+        </svg>
+        <span class="font-literary text-lg font-semibold">Jamil's Learning Grove</span>
+      </div>
+      <p class="text-xs sm:text-sm text-inkMuted">
+        Curated reading notes, PDFs, presentations, and practice exercises — organized for peaceful study.
+      </p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       LIBRARY DATA & APPLICATION LOGIC
+       ========================================================= -->
+  <script>
+    /**
+     * Complete Library Catalog
+     * Every subject, group, chapter, and sample shelf material lives cleanly here.
+     */
+    const LIBRARY_DATA = [
+      {
+        id: 'history',
+        title: 'History',
+        subtitle: 'Chronicles of civilizations, empires, movements, and world heritage.',
+        folder: 'history',
+        accent: 'forest',
+        icon: `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h6"/><path d="M8 11h8"/></svg>`,
+        groups: [
+          {
+            groupTitle: '',
+            chapters: [
+              { id: 'ancient-history', title: 'Ancient History' },
+              { id: 'medieval-history', title: 'Medieval History' },
+              { id: 'modern-history', title: 'Modern History' },
+              { id: 'world-history', title: 'World History' },
+              { id: 'history-other', title: 'Other' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'education',
+        title: 'Education',
+        subtitle: 'Philosophy, psychology, pedagogy, curriculum, research, and inclusive learning.',
+        folder: 'education',
+        accent: 'terracotta',
+        icon: `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-9"/><path d="M12 13c-4 0-7-3-7-7 4 0 7 3 7 7Z"/><path d="M12 10c4 0 7-3 7-7-4 0-7 3-7 7Z"/><path d="M7 22h10"/></svg>`,
+        groups: [
+          {
+            groupTitle: '',
+            chapters: [
+              { id: 'philosophical-sociological-foundations', title: 'Philosophical & Sociological Foundations of Education' },
+              { id: 'history-politics-economics-education', title: 'History, Politics & Economics of Education' },
+              { id: 'learner-learning-process', title: 'Learner & Learning Process' },
+              { id: 'teacher-education', title: 'Teacher Education' },
+              { id: 'curriculum-studies', title: 'Curriculum Studies' },
+              { id: 'research-in-education', title: 'Research in Education' },
+              { id: 'pedagogy-andragogy-assessment', title: 'Pedagogy, Andragogy & Assessment' },
+              { id: 'technology-in-education', title: 'Technology in & for Education' },
+              { id: 'educational-management-leadership', title: 'Educational Management, Administration & Leadership' },
+              { id: 'inclusive-education', title: 'Inclusive Education' },
+              { id: 'education-other', title: 'Other' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'grammar',
+        title: 'English Grammar',
+        subtitle: 'Rules, usage, vocabulary, comprehension, and composition with clear exercises.',
+        folder: 'grammar',
+        accent: 'forest',
+        icon: `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>`,
+        groups: [
+          {
+            groupTitle: 'Core Grammar & Sentence Foundations',
+            chapters: [
+              { id: 'parts-of-speech', title: 'Parts of Speech' },
+              { id: 'articles-determiners', title: 'Articles & Determiners' },
+              { id: 'prepositions', title: 'Prepositions & Appropriate Prepositions' },
+              { id: 'tense-conjugation', title: 'Tense & Conjugation of Verbs', pdfUrl: 'tense-mind-map1.pdf' },
+              { id: 'modal-non-finite-verbs', title: 'Modal & Non-Finite Verbs' },
+              { id: 'subject-verb-agreement', title: 'Subject-Verb Agreement' },
+              { id: 'voice-change', title: 'Voice Change' },
+              { id: 'narration-change', title: 'Narration Change' },
+              { id: 'sentence-structure-transformation', title: 'Sentence Structure, Clauses & Transformation' },
+              { id: 'punctuation-capitalization', title: 'Punctuation & Capitalization' }
+            ]
+          },
+          {
+            groupTitle: 'Correct Usage & Error Analysis',
+            chapters: [
+              { id: 'spotting-correction-errors', title: 'Spotting & Correction of Errors' },
+              { id: 'sentence-improvement', title: 'Sentence Improvement' },
+              { id: 'fill-blanks-cloze-test', title: 'Fill in the Blanks & Cloze Test' }
+            ]
+          },
+          {
+            groupTitle: 'Vocabulary & Word Power',
+            chapters: [
+              { id: 'confusing-words-homophones', title: 'Confusing Words & Homophones' },
+              { id: 'synonyms-antonyms', title: 'Synonyms & Antonyms' },
+              { id: 'idioms-phrases', title: 'Idioms & Phrases' },
+              { id: 'phrasal-verbs', title: 'Phrasal Verbs' },
+              { id: 'one-word-substitution', title: 'One-Word Substitution' },
+              { id: 'word-formation-affixes', title: 'Word Formation, Prefixes & Suffixes' },
+              { id: 'foreign-phrases-collective-nouns', title: 'Foreign Phrases, Collective Nouns, Animal Sounds & Diminutives' }
+            ]
+          },
+          {
+            groupTitle: 'Verbal Logic & Comprehension',
+            chapters: [
+              { id: 'spelling-rules', title: 'Spelling Rules & Commonly Misspelled Words' },
+              { id: 'para-jumbles', title: 'Para-Jumbles & Sentence Arrangement' },
+              { id: 'sentence-paragraph-completion', title: 'Sentence & Paragraph Completion' },
+              { id: 'word-pair-analogy', title: 'Word Pair & Word Analogy' },
+              { id: 'reading-comprehension-grammar', title: 'Reading Comprehension' }
+            ]
+          },
+          {
+            groupTitle: 'Applied & Descriptive Writing',
+            chapters: [
+              { id: 'paragraph-essay-letter-precis', title: 'Paragraph, Essay, Letter & Précis Writing' }
+            ]
+          },
+          {
+            groupTitle: 'Additional Notes',
+            chapters: [
+              { id: 'grammar-other', title: 'Other' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'net-paper-1',
+        title: 'NET Paper - 1',
+        subtitle: 'Teaching, research, reasoning, communication, ICT, environment, and higher education.',
+        folder: 'net-paper-1',
+        accent: 'terracotta',
+        icon: `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>`,
+        groups: [
+          {
+            groupTitle: '',
+            chapters: [
+              { id: 'teaching-aptitude', title: 'Teaching Aptitude' },
+              { id: 'research-aptitude', title: 'Research Aptitude' },
+              { id: 'reading-comprehension-p1', title: 'Reading Comprehension' },
+              { id: 'communication', title: 'Communication' },
+              { id: 'mathematical-reasoning', title: 'Mathematical Reasoning and Aptitude' },
+              { id: 'logical-reasoning', title: 'Logical Reasoning' },
+              { id: 'data-interpretation', title: 'Data Interpretation' },
+              { id: 'ict', title: 'Information and Communication Technology' },
+              { id: 'people-development-environment', title: 'People, Development and Environment' },
+              { id: 'higher-education-system', title: 'Higher Education System' },
+              { id: 'net-paper-1-other', title: 'Other' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'other-topics',
+        title: 'Other Topics',
+        subtitle: 'Psychology, sociology, philosophy, general knowledge, essays, and reflections.',
+        folder: 'other-topics',
+        accent: 'forest',
+        icon: `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 10c2-2 5-2 7 0 2-2 5-2 7 0"/><path d="M5 16c2-2 5-2 7 0 2-2 5-2 7 0"/></svg>`,
+        groups: [
+          {
+            groupTitle: '',
+            chapters: [
+              { id: 'psychology', title: 'Psychology' },
+              { id: 'sociology', title: 'Sociology' },
+              { id: 'philosophy', title: 'Philosophy' },
+              { id: 'general-knowledge', title: 'General Knowledge' },
+              { id: 'essays', title: 'Essays' },
+              { id: 'other-topics-other', title: 'Other' }
+            ]
+          }
+        ]
+      }
+    ];
+
+    /**
+     * Sample Chapter Materials (Pre-populated examples so you can preview how Notes,
+     * PDFs/Presentations, and Interactive Exercises look and behave right away).
+     */
+    const CHAPTER_CONTENT = {
+      'ancient-history': {
+        notes: [
+          {
+            heading: 'Overview of Ancient Indian Civilization',
+            body: 'Ancient history traces the earliest human settlements from the Stone Age cultures through the urban planning of the Indus Valley Civilization (Harappa and Mohenjo-daro), the Vedic age, the rise of Mahajanapadas, Buddhism and Jainism, the Mauryan Empire, and the classical Gupta era.'
+          },
+          {
+            heading: 'Key Themes to Study',
+            bullets: [
+              'Archaeological sources: inscriptions, coinage, pottery, and monument architecture.',
+              'Urban layout, drainage systems, and trade networks of the Harappan sites.',
+              'Social, economic, and philosophical shifts from Early to Later Vedic periods.',
+              'Mauryan administration, Ashokan edicts, and the spread of Dhamma.'
+            ]
+          }
+        ],
+        files: [
+          {
+            title: 'Indus Valley & Vedic Period — Summary Notes',
+            type: 'PDF Document',
+            path: 'pdfs/history/ancient-history-notes.pdf',
+            size: 'Sample File Path'
+          },
+          {
+            title: 'Mauryan & Gupta Architecture — Visual Slides',
+            type: 'Presentation',
+            path: 'presentations/history/ancient-architecture.pdf',
+            size: 'Sample File Path'
+          }
+        ],
+        exercises: [
+          {
+            question: 'Which ancient site is renowned for its advanced dockyard structure during the Harappan Civilization?',
+            options: ['Kalibangan', 'Lothal', 'Banawali', 'Rakhigarhi'],
+            answerIndex: 1,
+            explanation: 'Lothal, located in present-day Gujarat, featured a well-engineered tidal dockyard connecting the city to ancient maritime trade routes.'
+          },
+          {
+            question: 'Most of Emperor Ashoka’s inscriptions were written in which script across the Indian subcontinent?',
+            options: ['Devanagari', 'Brahmi', 'Grantha', 'Sharada'],
+            answerIndex: 1,
+            explanation: 'Brahmi was the primary script used for Ashokan Prakrit inscriptions across most of India, while Kharosthi was used in the northwest.'
+          }
+        ]
+      },
+      'philosophical-sociological-foundations': {
+        notes: [
+          {
+            heading: 'Relationship Between Philosophy and Education',
+            body: 'Philosophy provides the foundational aims, values, and worldview of education, while education serves as the dynamic, practical instrument through which philosophical ideals are realized in human life.'
+          },
+          {
+            heading: 'Core Indian & Western Schools',
+            bullets: [
+              'Indian Schools: Sankhya, Yoga, Vedanta, Buddhism, and Jainism — emphasizing self-realization, discipline, and liberation.',
+              'Western Schools: Idealism (ideas and values), Naturalism (nature and child-centric growth), Pragmatism (learning by doing and experience), and Existentialism (individual freedom and choice).',
+              'Thinkers: Swami Vivekananda, Rabindranath Tagore, Mahatma Gandhi, Sri Aurobindo, Jiddu Krishnamurti, John Dewey, and Paulo Freire.'
+            ]
+          }
+        ],
+        files: [
+          {
+            title: 'Indian & Western Schools of Philosophy — Handout',
+            type: 'PDF Document',
+            path: 'pdfs/education/philosophical-foundations.pdf',
+            size: 'Sample File Path'
+          }
+        ],
+        exercises: [
+          {
+            question: 'Which educational philosophy strongly emphasizes "learning by doing" and testing truth through practical experience?',
+            options: ['Idealism', 'Pragmatism', 'Perennialism', 'Scholasticism'],
+            answerIndex: 1,
+            explanation: 'Pragmatism, associated with thinkers like John Dewey, views experience, experimentation, and practical problem-solving as central to education.'
+          }
+        ]
+      },
+      'voice-change': {
+        notes: [
+          {
+            heading: 'Active Voice vs. Passive Voice',
+            body: 'In the Active Voice, the subject performs the action expressed by the verb. In the Passive Voice, the subject receives the action, shifting focus onto the action or the object.'
+          },
+          {
+            heading: 'Essential Transformation Rules',
+            bullets: [
+              'The object of the active verb becomes the subject of the passive verb.',
+              'Use the appropriate form of the auxiliary verb "be" matching the original tense, followed by the Past Participle (V3) of the main verb.',
+              'Imperative sentences (orders/requests) often begin with "Let + object + be + V3" or "You are requested/ordered to...".',
+              'Intransitive verbs (verbs without an object) generally cannot be changed into the passive voice.'
+            ]
+          }
+        ],
+        files: [
+          {
+            title: 'Complete Rules of Voice Change (Rules 1–20)',
+            type: 'PDF Document',
+            path: 'pdfs/grammar/voice-change-rules.pdf',
+            size: 'Sample File Path'
+          }
+        ],
+        exercises: [
+          {
+            question: 'Choose the correct passive form: "She writes a letter every Sunday."',
+            options: [
+              'A letter was written by her every Sunday.',
+              'A letter is written by her every Sunday.',
+              'A letter has been written by her every Sunday.',
+              'A letter is being written by her every Sunday.'
+            ],
+            answerIndex: 1,
+            explanation: 'Because the active sentence is in the Simple Present tense ("writes"), the passive structure uses "is + past participle (written)".'
+          },
+          {
+            question: 'Choose the correct passive form: "Open the window."',
+            options: [
+              'Let the window be opened.',
+              'The window is opened.',
+              'Let the window opened.',
+              'The window was being opened.'
+            ],
+            answerIndex: 0,
+            explanation: 'Imperative commands with an object follow the pattern: Let + Object + be + Past Participle (V3).'
+          }
+        ]
+      }
+    };
+
+    /**
+     * Application State
+     */
+    const state = {
+      view: 'home', // 'home' | 'subject' | 'chapter'
+      subjectId: null,
+      chapterId: null,
+      activeTab: 'notes', // 'notes' | 'files' | 'exercises'
+      globalSearch: '',
+      subjectFilter: '',
+      revealedAnswers: {}
+    };
+
+    const appRoot = document.getElementById('app-root');
+
+    /**
+     * Helper: Find Subject & Chapter Objects
+     */
+    function getSubject(subjectId) {
+      return LIBRARY_DATA.find(s => s.id === subjectId) || null;
+    }
+
+    function getChapter(subjectId, chapterId) {
+      const subject = getSubject(subjectId);
+      if (!subject) return null;
+      for (const group of subject.groups) {
+        const found = group.chapters.find(c => c.id === chapterId);
+        if (found) return { ...found, groupTitle: group.groupTitle };
+      }
+      return null;
+    }
+
+    /**
+     * Helper: Update Active Top Nav Pill
+     */
+    function updateTopNav() {
+      const navIds = ['home', 'history', 'education', 'grammar', 'net-paper-1', 'other-topics'];
+      navIds.forEach(id => {
+        const el = document.getElementById(`nav-${id}`);
+        if (!el) return;
+        const isActive = (state.view === 'home' && id === 'home') ||
+                         (state.view !== 'home' && state.subjectId === id);
+        if (isActive) {
+          el.className = 'px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors bg-forest text-parchment whitespace-nowrap';
+        } else {
+          el.className = 'px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium text-inkMuted hover:text-forest hover:bg-pressed transition-colors whitespace-nowrap';
+        }
+      });
+    }
+
+    /**
+     * Navigation Functions
+     */
+    function navigateHome() {
+      state.view = 'home';
+      state.subjectId = null;
+      state.chapterId = null;
+      state.subjectFilter = '';
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openSubject(subjectId) {
+      state.view = 'subject';
+      state.subjectId = subjectId;
+      state.chapterId = null;
+      state.subjectFilter = '';
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openChapter(subjectId, chapterId) {
+      state.view = 'chapter';
+      state.subjectId = subjectId;
+      state.chapterId = chapterId;
+      state.activeTab = 'notes';
+      state.revealedAnswers = {};
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchChapterTab(tabName) {
+      state.activeTab = tabName;
+      renderChapterView();
+    }
+
+    function toggleExerciseAnswer(qIdx) {
+      state.revealedAnswers[qIdx] = !state.revealedAnswers[qIdx];
+      renderChapterView();
+    }
+
+    /**
+     * Decorative Botanical Divider SVG
+     */
+    function botanicalDivider() {
+      return `
+        <div class="flex items-center justify-center gap-3 my-6 text-terracotta/70" aria-hidden="true">
+          <span class="h-px w-14 sm:w-24 bg-hairline"></span>
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 21V9" stroke-linecap="round"/>
+            <path d="M12 14c-3 0-5-2-5-5 3 0 5 2 5 5Z"/>
+            <path d="M12 11c3 0 5-2 5-5-3 0-5 2-5 5Z"/>
+          </svg>
+          <span class="h-px w-14 sm:w-24 bg-hairline"></span>
+        </div>
+      `;
+    }
+
+    /**
+     * VIEW 1: HOMEPAGE
+     */
+    function renderHomeView() {
+      const query = state.globalSearch.trim().toLowerCase();
+
+      // Build global search matches if user types in search bar
+      let searchResultsHtml = '';
+      if (query.length > 0) {
+        const matches = [];
+        LIBRARY_DATA.forEach(subj => {
+          subj.groups.forEach(grp => {
+            grp.chapters.forEach(chap => {
+              if (
+                chap.title.toLowerCase().includes(query) ||
+                subj.title.toLowerCase().includes(query) ||
+                (grp.groupTitle && grp.groupTitle.toLowerCase().includes(query))
+              ) {
+                matches.push({ subj, chap });
+              }
+            });
+          });
+        });
+
+        searchResultsHtml = `
+          <div class="mt-4 bg-cardBg border border-hairline rounded-2xl p-4 sm:p-5 shadow-soft text-left">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-semibold uppercase tracking-wider text-inkMuted">
+                Matching Chapters (${matches.length})
+              </span>
+              <button onclick="clearGlobalSearch()" class="text-xs text-terracotta hover:underline">Clear search</button>
+            </div>
+            ${
+              matches.length === 0
+                ? `<p class="text-sm text-inkMuted py-3">No chapters matched "${escapeHtml(state.globalSearch)}". Try another keyword.</p>`
+                : `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    ${matches.slice(0, 12).map(m => `
+                      <button onclick="openChapter('${m.subj.id}', '${m.chap.id}')"
+                        class="flex items-center justify-between p-3 rounded-xl bg-parchment hover:bg-pressed border border-hairline/80 hover:border-terracotta text-left transition-colors group">
+                        <div>
+                          <div class="text-sm font-medium text-ink group-hover:text-forest">${m.chap.title}</div>
+                          <div class="text-xs text-inkMuted">${m.subj.title}</div>
+                        </div>
+                        <span class="text-terracotta text-sm">→</span>
+                      </button>
+                    `).join('')}
+                  </div>`
+            }
+          </div>
+        `;
+      }
+
+      appRoot.innerHTML = `
+        <div class="view-animate">
+          <!-- Hero Welcome Section -->
+          <section class="text-center max-w-2xl mx-auto pt-2 pb-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-pressed border border-hairline text-xs font-medium text-forest mb-4">
+              <span>Digital Reading Room &amp; Study Archive</span>
+            </div>
+            <h1 class="text-4xl sm:text-5xl font-semibold text-forest tracking-tight leading-tight">
+              A Peaceful Place to Read, Learn &amp; Explore
+            </h1>
+            <p class="mt-3.5 text-base sm:text-lg text-inkMuted leading-relaxed">
+              Browse thoughtfully organized study notes, PDFs, presentations, and practice exercises across core academic subjects.
+            </p>
+
+            ${botanicalDivider()}
+
+            <!-- Global Search Bar -->
+            <div class="relative max-w-xl mx-auto mt-2">
+              <label for="global-search" class="sr-only">Search any subject or chapter</label>
+              <div class="relative flex items-center">
+                <svg class="w-5 h-5 text-inkMuted absolute left-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                </svg>
+                <input
+                  id="global-search"
+                  type="text"
+                  value="${escapeHtml(state.globalSearch)}"
+                  oninput="handleGlobalSearch(this.value)"
+                  placeholder="Find a subject or chapter (e.g., Ancient History, Voice Change, Teaching)..."
+                  class="w-full pl-12 pr-10 py-3.5 rounded-2xl bg-cardBg border border-hairline text-sm sm:text-base text-ink placeholder:text-inkMuted/70 focus:outline-none focus:border-forest focus:ring-2 focus:ring-forest/15 shadow-soft"
+                />
+                ${
+                  state.globalSearch
+                    ? `<button onclick="clearGlobalSearch()" aria-label="Clear search" class="absolute right-3.5 text-inkMuted hover:text-ink p-1">✕</button>`
+                    : ''
+                }
+              </div>
+              ${searchResultsHtml}
+            </div>
+          </section>
+
+          <!-- Five Main Subject Shelves -->
+          <section aria-label="Subjects" class="mt-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              ${LIBRARY_DATA.map(subject => `
+                <button
+                  onclick="openSubject('${subject.id}')"
+                  class="library-card text-left bg-cardBg border border-hairline rounded-2xl p-6 shadow-soft flex flex-col justify-between group focus:outline-none focus:ring-2 focus:ring-forest/20"
+                >
+                  <div>
+                    <div class="flex items-center justify-between mb-4">
+                      <div class="w-12 h-12 rounded-xl ${subject.accent === 'terracotta' ? 'bg-terracottaSoft text-terracotta' : 'bg-pressed text-forest'} border border-hairline/70 flex items-center justify-center group-hover:scale-105 transition-transform">
+                        ${subject.icon}
+                      </div>
+                      <span class="w-8 h-8 rounded-full flex items-center justify-center text-inkMuted group-hover:text-terracotta group-hover:translate-x-0.5 transition-all">
+                        →
+                      </span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-semibold text-forest group-hover:text-terracotta transition-colors">
+                      ${subject.title}
+                    </h2>
+                    <p class="mt-2 text-sm text-inkMuted leading-relaxed">
+                      ${subject.subtitle}
+                    </p>
+                  </div>
+
+                  <div class="mt-6 pt-3.5 border-t border-hairline/70 flex items-center justify-between text-xs font-medium text-forestSoft">
+                    <span>Open Chapters</span>
+                    <span class="text-terracotta group-hover:underline">Browse →</span>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+
+      // Restore cursor focus if user was actively typing in global search
+      if (document.activeElement && document.activeElement.id === 'global-search') {
+        const input = document.getElementById('global-search');
+        input.focus();
+        input.setSelectionRange(input.value.length, input.value.length);
+      }
+    }
+
+    function handleGlobalSearch(val) {
+      state.globalSearch = val;
+      renderHomeView();
+      const input = document.getElementById('global-search');
+      if (input) {
+        input.focus();
+        input.setSelectionRange(val.length, val.length);
+      }
+    }
+
+    function clearGlobalSearch() {
+      state.globalSearch = '';
+      renderHomeView();
+    }
+
+    /**
+     * VIEW 2: SUBJECT VIEW (Shows Chapters Cleanly)
+     */
+    function renderSubjectView() {
+      const subject = getSubject(state.subjectId);
+      if (!subject) return navigateHome();
+
+      const filterText = state.subjectFilter.trim().toLowerCase();
+
+      const groupsHtml = subject.groups.map(group => {
+        const filteredChapters = group.chapters.filter(ch =>
+          ch.title.toLowerCase().includes(filterText)
+        );
+
+        if (filteredChapters.length === 0) return '';
+
+        return `
+          <div class="mb-8 last:mb-0">
+            ${
+              group.groupTitle
+                ? `<div class="flex items-center gap-3 mb-4">
+                     <h3 class="text-xl sm:text-2xl font-semibold text-forest">${group.groupTitle}</h3>
+                     <span class="h-px flex-grow bg-hairline"></span>
+                   </div>`
+                : ''
+            }
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              ${filteredChapters.map(chap => {
+                const hasSample = Boolean(CHAPTER_CONTENT[chap.id]);
+                return `
+                  <button
+                    onclick="openChapter('${subject.id}', '${chap.id}')"
+                    class="library-card text-left bg-cardBg border border-hairline rounded-xl p-4 sm:p-5 shadow-soft flex items-center justify-between gap-4 group focus:outline-none focus:ring-2 focus:ring-forest/20"
+                  >
+                    <div class="flex items-start gap-3.5">
+                      <span class="mt-1 w-2.5 h-2.5 rounded-full flex-shrink-0 ${hasSample ? 'bg-terracotta' : 'bg-forest/35'} group-hover:bg-terracotta transition-colors"></span>
+                      <div>
+                        <span class="text-base sm:text-lg font-medium text-ink group-hover:text-forest leading-snug block">
+                          ${chap.title}
+                        </span>
+                        ${
+                          hasSample
+                            ? `<span class="inline-block mt-1 text-xs text-terracotta font-medium">Sample notes &amp; exercises ready</span>`
+                            : `<span class="inline-block mt-1 text-xs text-inkMuted">Notes, PDFs &amp; Exercises</span>`
+                        }
+                      </div>
+                    </div>
+                    <span class="text-inkMuted group-hover:text-terracotta group-hover:translate-x-0.5 transition-all flex-shrink-0">
+                      →
+                    </span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      appRoot.innerHTML = `
+        <div class="view-animate">
+          <!-- Breadcrumb -->
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs sm:text-sm text-inkMuted mb-6">
+            <button onclick="navigateHome()" class="hover:text-forest hover:underline">Home</button>
+            <span>›</span>
+            <span class="text-forest font-medium">${subject.title}</span>
+          </nav>
+
+          <!-- Subject Header -->
+          <div class="bg-cardBg border border-hairline rounded-2xl p-6 sm:p-8 shadow-soft mb-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-xl bg-pressed border border-hairline flex items-center justify-center text-forest flex-shrink-0">
+                  ${subject.icon}
+                </div>
+                <div>
+                  <h1 class="text-3xl sm:text-4xl font-semibold text-forest">${subject.title}</h1>
+                  <p class="mt-1.5 text-sm sm:text-base text-inkMuted max-w-xl">${subject.subtitle}</p>
+                </div>
+              </div>
+
+              <!-- Filter Chapters Input -->
+              <div class="w-full md:w-72">
+                <label for="subject-filter" class="sr-only">Filter chapters in ${subject.title}</label>
+                <div class="relative">
+                  <input
+                    id="subject-filter"
+                    type="text"
+                    value="${escapeHtml(state.subjectFilter)}"
+                    oninput="handleSubjectFilter(this.value)"
+                    placeholder="Filter chapters..."
+                    class="w-full pl-3.5 pr-8 py-2.5 rounded-xl bg-parchment border border-hairline text-sm text-ink placeholder:text-inkMuted/70 focus:outline-none focus:border-forest"
+                  />
+                  ${
+                    state.subjectFilter
+                      ? `<button onclick="clearSubjectFilter()" class="absolute right-2.5 top-2.5 text-xs text-inkMuted hover:text-ink">✕</button>`
+                      : ''
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chapter Shelves -->
+          <div>
+            ${
+              groupsHtml.trim() === ''
+                ? `<div class="text-center py-12 bg-cardBg border border-hairline rounded-2xl">
+                     <p class="text-inkMuted text-sm">No chapters matched "${escapeHtml(state.subjectFilter)}".</p>
+                     <button onclick="clearSubjectFilter()" class="mt-3 text-sm text-terracotta font-medium hover:underline">Show all chapters</button>
+                   </div>`
+                : groupsHtml
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function handleSubjectFilter(val) {
+      state.subjectFilter = val;
+      renderSubjectView();
+      const input = document.getElementById('subject-filter');
+      if (input) {
+        input.focus();
+        input.setSelectionRange(val.length, val.length);
+      }
+    }
+
+    function clearSubjectFilter() {
+      state.subjectFilter = '';
+      renderSubjectView();
+    }
+
+    /**
+     * VIEW 3: CHAPTER STUDY VIEW (Notes, PDFs/Presentations, Practice Exercises)
+     */
+    function renderChapterView() {
+      const subject = getSubject(state.subjectId);
+      const chapter = getChapter(state.subjectId, state.chapterId);
+      if (!subject || !chapter) return navigateHome();
+
+      const content = CHAPTER_CONTENT[chapter.id] || null;
+
+      // Tab 1: Reading Notes
+      let tabContentHtml = '';
+      if (state.activeTab === 'notes') {
+        if (content && content.notes && content.notes.length > 0) {
+          tabContentHtml = `
+            <div class="space-y-6">
+              ${content.notes.map(section => `
+                <article class="bg-cardBg border border-hairline rounded-2xl p-6 sm:p-7 shadow-soft">
+                  <h2 class="text-2xl font-semibold text-forest mb-3">${section.heading}</h2>
+                  ${section.body ? `<p class="text-ink leading-relaxed text-sm sm:text-base">${section.body}</p>` : ''}
+                  ${
+                    section.bullets
+                      ? `<ul class="mt-3 space-y-2.5 text-sm sm:text-base text-ink">
+                          ${section.bullets.map(item => `
+                            <li class="flex items-start gap-2.5">
+                              <span class="text-terracotta mt-1">•</span>
+                              <span class="leading-relaxed">${item}</span>
+                            </li>
+                          `).join('')}
+                        </ul>`
+                      : ''
+                  }
+                </article>
+              `).join('')}
+            </div>
+          `;
+        } else {
+          tabContentHtml = `
+            <div class="bg-cardBg border border-hairline rounded-2xl p-8 sm:p-10 text-center shadow-soft">
+              <div class="w-12 h-12 rounded-full bg-pressed border border-hairline mx-auto flex items-center justify-center text-forest mb-4">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+                </svg>
+              </div>
+              <h2 class="text-2xl font-semibold text-forest">Reading Notes Shelf Ready</h2>
+              <p class="mt-2 text-sm sm:text-base text-inkMuted max-w-md mx-auto leading-relaxed">
+                This space is prepared for your structured reading notes, summaries, and tables on <strong>${chapter.title}</strong>.
+              </p>
+            </div>
+          `;
+        }
+      }
+
+      // Tab 2: PDFs & Presentations
+      if (state.activeTab === 'files') {
+        const filesList = content && content.files ? content.files : [];
+        tabContentHtml = `
+          <div class="space-y-4">
+            ${
+              filesList.length > 0
+                ? filesList.map(file => `
+                    <div class="bg-cardBg border border-hairline rounded-2xl p-5 sm:p-6 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div class="flex items-start gap-3.5">
+                        <div class="w-11 h-11 rounded-xl bg-terracottaSoft text-terracotta flex items-center justify-center flex-shrink-0 font-semibold text-xs">
+                          ${file.type.includes('Presentation') ? 'SLIDES' : 'PDF'}
+                        </div>
+                        <div>
+                          <h3 class="text-lg sm:text-xl font-semibold text-forest">${file.title}</h3>
+                          <p class="text-xs text-inkMuted mt-0.5">${file.type} • Folder path: <code class="bg-pressed px-1.5 py-0.5 rounded text-ink">${file.path}</code></p>
+                        </div>
+                      </div>
+                      <a
+                        href="${file.path}"
+                        target="_blank"
+                        rel="noopener"
+                        class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-forest text-parchment text-sm font-medium hover:bg-forestSoft transition-colors flex-shrink-0"
+                      >
+                        <span>Open / Download</span>
+                        <span>↗</span>
+                      </a>
+                    </div>
+                  `).join('')
+                : ''
+            }
+
+            <!-- Folder Guide Card for D:\cloudflare website -->
+            <div class="bg-pressed/80 border border-hairline rounded-2xl p-6">
+              <h3 class="text-xl font-semibold text-forest">How to Attach Files to This Chapter</h3>
+              <p class="mt-1.5 text-sm text-inkMuted leading-relaxed">
+                Place your PDF notes inside <code class="bg-cardBg px-1.5 py-0.5 rounded border border-hairline text-ink">D:\cloudflare website\pdfs\${subject.folder}\</code>
+                or presentations inside <code class="bg-cardBg px-1.5 py-0.5 rounded border border-hairline text-ink">D:\cloudflare website\presentations\${subject.folder}\</code>,
+                then re-upload your folder to Cloudflare Pages.
+              </p>
+            </div>
+          </div>
+        `;
+      }
+
+      // Tab 3: Practice Exercises
+      if (state.activeTab === 'exercises') {
+        const questions = content && content.exercises ? content.exercises : [];
+        if (questions.length > 0) {
+          tabContentHtml = `
+            <div class="space-y-5">
+              ${questions.map((q, idx) => {
+                const isRevealed = Boolean(state.revealedAnswers[idx]);
+                return `
+                  <div class="bg-cardBg border border-hairline rounded-2xl p-6 shadow-soft">
+                    <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-terracotta mb-2">
+                      <span>Question ${idx + 1}</span>
+                    </div>
+                    <p class="text-base sm:text-lg font-medium text-ink leading-relaxed mb-4">
+                      ${q.question}
+                    </p>
+                    <div class="space-y-2">
+                      ${q.options.map((opt, optIdx) => {
+                        const isCorrect = isRevealed && optIdx === q.answerIndex;
+                        return `
+                          <div class="p-3 rounded-xl border text-sm sm:text-base transition-colors ${
+                            isCorrect
+                              ? 'bg-forest/10 border-forest text-forest font-medium'
+                              : 'bg-parchment border-hairline/80 text-ink'
+                          }">
+                            <span class="font-semibold mr-2">${String.fromCharCode(65 + optIdx)}.</span>
+                            <span>${opt}</span>
+                            ${isCorrect ? '<span class="ml-2 text-xs font-semibold text-forest">✓ Correct Answer</span>' : ''}
+                          </div>
+                        `;
+                      }).join('')}
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t border-hairline/70 flex flex-wrap items-center justify-between gap-3">
+                      <button
+                        onclick="toggleExerciseAnswer(${idx})"
+                        class="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors ${
+                          isRevealed
+                            ? 'bg-pressed text-ink border border-hairline'
+                            : 'bg-forest text-parchment hover:bg-forestSoft'
+                        }"
+                      >
+                        ${isRevealed ? 'Hide Answer & Explanation' : 'Show Answer & Explanation'}
+                      </button>
+                    </div>
+
+                    ${
+                      isRevealed
+                        ? `<div class="mt-3.5 p-4 rounded-xl bg-pressed border border-hairline text-sm text-ink leading-relaxed">
+                             <strong class="text-forest">Explanation:</strong> ${q.explanation}
+                           </div>`
+                        : ''
+                    }
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `;
+        } else {
+          tabContentHtml = `
+            <div class="bg-cardBg border border-hairline rounded-2xl p-8 sm:p-10 text-center shadow-soft">
+              <h2 class="text-2xl font-semibold text-forest">Practice Exercises Ready</h2>
+              <p class="mt-2 text-sm sm:text-base text-inkMuted max-w-md mx-auto leading-relaxed">
+                Self-check questions with instant answer reveals and explanations for <strong>${chapter.title}</strong> will appear right here as you add them.
+              </p>
+            </div>
+          `;
+        }
+      }
+
+      appRoot.innerHTML = `
+        <div class="view-animate">
+          <!-- Breadcrumb -->
+          <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-inkMuted mb-6">
+            <button onclick="navigateHome()" class="hover:text-forest hover:underline">Home</button>
+            <span>›</span>
+            <button onclick="openSubject('${subject.id}')" class="hover:text-forest hover:underline">${subject.title}</button>
+            <span>›</span>
+            <span class="text-forest font-medium">${chapter.title}</span>
+          </nav>
+
+          <!-- Chapter Title Banner -->
+          <div class="bg-cardBg border border-hairline rounded-2xl p-6 sm:p-8 shadow-soft mb-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-terracotta">
+                  ${subject.title}${chapter.groupTitle ? ` • ${chapter.groupTitle}` : ''}
+                </span>
+                <h1 class="mt-1 text-3xl sm:text-4xl font-semibold text-forest leading-tight">
+                  ${chapter.title}
+                </h1>
+              </div>
+              <button
+                onclick="openSubject('${subject.id}')"
+                class="self-start sm:self-center px-4 py-2 rounded-xl bg-parchment hover:bg-pressed border border-hairline text-xs sm:text-sm font-medium text-ink transition-colors"
+              >
+                ← Back to ${subject.title}
+              </button>
+            </div>
+
+            <!-- Predictable 3-Shelf Study Tabs -->
+            <div role="tablist" aria-label="Chapter study materials" class="mt-6 pt-5 border-t border-hairline flex flex-wrap gap-2">
+              <button
+                role="tab"
+                aria-selected="${state.activeTab === 'notes'}"
+                onclick="switchChapterTab('notes')"
+                class="px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                  state.activeTab === 'notes'
+                    ? 'bg-forest text-parchment shadow-sm'
+                    : 'bg-parchment text-inkMuted hover:text-forest hover:bg-pressed border border-hairline/70'
+                }"
+              >
+                1. Reading Notes
+              </button>
+              <button
+                role="tab"
+                aria-selected="${state.activeTab === 'files'}"
+                onclick="switchChapterTab('files')"
+                class="px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                  state.activeTab === 'files'
+                    ? 'bg-forest text-parchment shadow-sm'
+                    : 'bg-parchment text-inkMuted hover:text-forest hover:bg-pressed border border-hairline/70'
+                }"
+              >
+                2. PDFs &amp; Presentations
+              </button>
+              <button
+                role="tab"
+                aria-selected="${state.activeTab === 'exercises'}"
+                onclick="switchChapterTab('exercises')"
+                class="px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                  state.activeTab === 'exercises'
+                    ? 'bg-forest text-parchment shadow-sm'
+                    : 'bg-parchment text-inkMuted hover:text-forest hover:bg-pressed border border-hairline/70'
+                }"
+              >
+                3. Practice Exercises
+              </button>
+            </div>
+          </div>
+
+          <!-- Active Study Shelf Content -->
+          <section>
+            ${tabContentHtml}
+          </section>
+        </div>
+      `;
+    }
+
+    /**
+     * Escape HTML helper for safe search rendering
+     */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /**
+     * Master Render Controller
+     */
+    function render() {
+      updateTopNav();
+      if (state.view === 'home') {
+        renderHomeView();
+      } else if (state.view === 'subject') {
+        renderSubjectView();
+      } else if (state.view === 'chapter') {
+        renderChapterView();
+      }
+    }
+
+    // Initialize library on page load
+    window.addEventListener('DOMContentLoaded', render);
+  </script>
+</body>
+</html>
