@@ -261,10 +261,10 @@ window.CHAPTER_CONTENT = {
     ],
     files: [
       {
-        title: 'Complete Rules of Voice Change (Rules 1–20)',
-        type: 'PDF Document',
-        path: 'pdfs/grammar/voice-change-rules.pdf',
-        size: 'Sample File Path'
+        title: 'Complete Guide to Active & Passive Voice Change',
+      type: 'PDF Document',
+      path: 'Voice Change Guide.pdf',
+      size: 'Grammar Guide (4–5 Pages)'
       }
     ],
     exercises: [
