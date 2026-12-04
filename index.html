@@ -927,8 +927,58 @@
         }
       }
 
+      
       // Tab 2: PDFs & Presentations
-      if (state.activeTab === 'files') {
+if (state.activeTab === 'files') {
+  const filesList = content && Array.isArray(content.files) ? [...content.files] : [];
+  if (chapter && chapter.pdfUrl) {
+    filesList.unshift({
+      title: `${chapter.title} (Mind Map PDF)`,
+      type: 'PDF',
+      url: chapter.pdfUrl
+    });
+  }
+  tabContentHtml = `
+    <div class="space-y-4">
+      ${
+        filesList.length > 0
+          ? filesList.map(file => {
+              const fileUrl = file.url || file.file || '#';
+              const isPdf = (file.type || '').toUpperCase().includes('PDF') || fileUrl.toLowerCase().endsWith('.pdf');
+              return `
+                <div class="bg-cardBg border border-hairline rounded-2xl p-5 sm:p-6 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div class="flex items-start gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-terracottaSoft text-terracotta flex items-center justify-center flex-shrink-0 font-semibold text-xs">
+                      ${(file.type || 'PDF').toUpperCase()}
+                    </div>
+                    <div>
+                      <h3 class="text-lg sm:text-xl font-semibold text-forest">${file.title || 'Study Material'}</h3>
+                      <p class="text-sm text-inkMuted mt-0.5">${fileUrl}</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <a href="${fileUrl}" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-forest text-white text-sm font-medium hover:opacity-90">
+                      ${isPdf ? 'Open PDF' : 'Open File'}
+                    </a>
+                    <a href="${fileUrl}" download class="px-4 py-2 rounded-xl border border-hairline text-sm font-medium hover:bg-black/5">
+                      Download
+                    </a>
+                  </div>
+                </div>
+              `;
+            }).join('')
+          : `
+            <div class="bg-cardBg border border-hairline rounded-2xl p-5 sm:p-6 shadow-soft">
+              <h3 class="text-lg sm:text-xl font-semibold text-forest">How to Attach Files to This Chapter</h3>
+              <p class="text-sm text-inkMuted mt-1">
+                Upload your PDF file to the GitHub repository and link it in <code>index.html</code>, then commit changes to update Cloudflare Pages automatically.
+              </p>
+            </div>
+          `
+      }
+    </div>
+  `;
+}
         const filesList = content && content.files ? content.files : [];
         tabContentHtml = `
           <div class="space-y-4">
