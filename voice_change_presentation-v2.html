@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Active & Passive Voice — Interactive Classroom Deck (Rules 1–21)</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --accent: #f59e0b;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --active-bg: #eff6ff;
+      --active-border: #60a5fa;
+      --passive-bg: #ecfdf5;
+      --passive-border: #34d399;
+      --note-bg: #fffbeb;
+      --note-border: #fbbf24;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0%, #090d16 100%);
+      color: var(--text);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Progress Bar */
+    #progress-wrap {
+      width: 100%;
+      height: 5px;
+      background: #0f172a;
+    }
+    #progress-bar {
+      height: 100%;
+      width: 8%;
+      background: linear-gradient(90deg, #3b82f6, #10b981, #f59e0b);
+      transition: width 0.35s ease;
+    }
+
+    /* Top Bar */
+    header {
+      background: rgba(15, 23, 42, 0.92);
+      color: #f8fafc;
+      padding: 10px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #334155;
+      font-size: 0.88rem;
+      gap: 12px;
+    }
+
+    header .brand {
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    header .badge {
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      color: #fff;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tool-btn {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #475569;
+      padding: 5px 11px;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tool-btn:hover { background: #334155; border-color: #94a3b8; }
+    .tool-btn.active-mode { background: #d97706; color: #fff; border-color: #fbbf24; }
+
+    /* Slide Container */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 20px;
+      overflow: hidden;
+    }
+
+    .slide {
+      display: none;
+      background: var(--card);
+      width: 100%;
+      max-width: 1150px;
+      height: 100%;
+      max-height: 700px;
+      border-radius: 18px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+      padding: 28px 38px;
+      overflow-y: auto;
+      flex-direction: column;
+      justify-content: space-between;
+      animation: slideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide.active { display: flex; }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Title Slide */
+    .title-slide {
+      background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 70%, #064e3b 100%);
+      color: white;
+      text-align: center;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+    }
+
+    .title-slide h1 {
+      font-size: 2.75rem;
+      margin-bottom: 12px;
+      line-height: 1.18;
+    }
+
+    .title-slide p {
+      font-size: 1.12rem;
+      color: #cbd5e1;
+      max-width: 720px;
+      margin-bottom: 24px;
+    }
+
+    .topic-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 860px;
+      width: 100%;
+    }
+
+    .topic-card {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 13px 16px;
+      border-radius: 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: #f8fafc;
+    }
+    .topic-card:hover {
+      background: rgba(59, 130, 246, 0.35);
+      border-color: #93c5fd;
+      transform: translateY(-3px);
+    }
+    .topic-card strong { display: block; font-size: 0.95rem; color: #fde68a; margin-bottom: 3px; }
+    .topic-card span { font-size: 0.8rem; color: #cbd5e1; }
+
+    /* Slide Header */
+    .slide-header {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .slide-header h2 { font-size: 1.55rem; color: var(--primary); }
+
+    .slide-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #92400e;
+      background: var(--note-bg);
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--note-border);
+    }
+
+    /* Interactive Tabs */
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: #e2e8f0;
+      color: #1e293b;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { background: #cbd5e1; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+
+    /* Content Layouts */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+
+    .box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+      background: var(--bg);
+    }
+    .box h3 { font-size: 1.02rem; margin-bottom: 7px; color: var(--primary); }
+
+    .formula {
+      background: #0f172a;
+      color: #38bdf8;
+      padding: 9px 13px;
+      border-radius: 8px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 0.88rem;
+      margin: 7px 0;
+      border-left: 4px solid var(--primary-light);
+    }
+
+    /* Click-to-Reveal Example Cards */
+    .example-pair {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+      font-size: 0.92rem;
+    }
+
+    .act {
+      background: var(--active-bg);
+      border-left: 4px solid var(--active-border);
+      padding: 7px 11px;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pas {
+      background: var(--passive-bg);
+      border-left: 4px solid var(--passive-border);
+      padding: 7px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+      user-select: none;
+    }
+    .pas:hover { filter: brightness(0.97); }
+
+    /* Blur Mode for Classroom Teaching */
+    body.hide-passives .pas .pas-text {
+      filter: blur(6px);
+      opacity: 0.35;
+      transition: all 0.25s;
+    }
+    body.hide-passives .pas::after {
+      content: "👁 Click to reveal Passive";
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #047857;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    body.hide-passives .pas.revealed .pas-text {
+      filter: none;
+      opacity: 1;
+    }
+    body.hide-passives .pas.revealed::after {
+      display: none;
+    }
+
+    .tag-a { font-weight: 700; color: #1d4ed8; font-size: 0.75rem; text-transform: uppercase; margin-right: 5px; }
+    .tag-p { font-weight: 700; color: #047857; font-size: 0.75rem; text-transform: uppercase; margin-right: 5px; }
+    .tag-book { background: #e0e7ff; color: #3730a3; font-size: 0.7rem; font-weight: 700; padding: 1px 6px; border-radius: 4px; white-space: nowrap; }
+    .tag-ai { background: #fef3c7; color: #92400e; font-size: 0.7rem; font-weight: 700; padding: 1px 6px; border-radius: 4px; white-space: nowrap; }
+
+    .tip-box {
+      background: var(--note-bg);
+      border: 1px solid var(--note-border);
+      border-radius: 8px;
+      padding: 9px 13px;
+      font-size: 0.89rem;
+      margin-top: 10px;
+    }
+
+    /* Interactive Animated Swap Widget */
+    .swap-stage {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      margin-top: 10px;
+    }
+    .blocks-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 12px 0;
+    }
+    .word-block {
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      transition: all 0.35s ease;
+    }
+    .blk-sub { background: #2563eb; color: #fff; }
+    .blk-verb { background: #d97706; color: #fff; }
+    .blk-obj { background: #059669; color: #fff; }
+    .blk-sub small, .blk-verb small, .blk-obj small {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 500;
+      opacity: 0.88;
+      text-transform: uppercase;
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { border: 1px solid var(--border); padding: 6px 9px; text-align: left; }
+    th { background: var(--primary); color: white; font-weight: 600; }
+    tr:nth-child(even) td { background: #f1f5f9; }
+    tr.clickable-row { cursor: pointer; transition: background 0.15s; }
+    tr.clickable-row:hover td { background: #dbeafe; }
+
+    /* Interactive Quiz Styling */
+    .quiz-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .opt-btn {
+      background: #ffffff;
+      color: var(--text);
+      border: 2px solid #cbd5e1;
+      padding: 10px 14px;
+      border-radius: 9px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary-light); background: #eff6ff; }
+    .opt-btn.correct { background: #d1fae5; border-color: #059669; color: #065f46; }
+    .opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+
+    /* Footer Controls */
+    footer {
+      background: #0f172a;
+      padding: 10px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #334155;
+    }
+
+    .controls { display: flex; gap: 10px; align-items: center; }
+
+    button.nav-btn {
+      background: var(--primary-light);
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+    button.nav-btn:hover:not(:disabled) { background: #2563eb; }
+    button.nav-btn:disabled { background: #475569; cursor: not-allowed; opacity: 0.6; }
+
+    #slide-counter { color: #e2e8f0; font-weight: 700; font-size: 0.9rem; min-width: 80px; text-align: center; }
+
+    select#slide-jump {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      max-width: 310px;
+    }
+
+    @media print {
+      body { background: white; height: auto; overflow: visible; }
+      header, footer, #progress-wrap { display: none; }
+      main { display: block; padding: 0; }
+      .slide {
+        display: flex !important;
+        box-shadow: none;
+        border: 1px solid #ccc;
+        page-break-after: always;
+        max-height: none;
+        margin-bottom: 20px;
+      }
+      body.hide-passives .pas .pas-text { filter: none !important; opacity: 1 !important; }
+      body.hide-passives .pas::after { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="progress-wrap"><div id="progress-bar"></div></div>
+
+<header>
+  <div class="brand">
+    <span>📘 Interactive Grammar Classroom</span>
+    <span class="badge">Voice Change (Rules 1–21)</span>
+  </div>
+  <div class="header-actions">
+    <button id="teacher-mode-btn" class="tool-btn" onclick="toggleTeacherMode()" title="Blur passive answers so students guess first!">
+      🙈 Teacher Quiz Mode: OFF
+    </button>
+    <button class="tool-btn" onclick="window.print()">🖨️ Print Handout</button>
+  </div>
+</header>
+
+<main>
+
+  <!-- SLIDE 1: INTERACTIVE DASHBOARD TITLE -->
+  <section class="slide title-slide active" data-title="1. Interactive Lesson Menu">
+    <div>
+      <div style="text-transform:uppercase; letter-spacing:2px; font-size:0.82rem; color:#93c5fd; margin-bottom:8px;">Click Any Module Below to Jump Straight In</div>
+      <h1>Active &amp; Passive Voice<br>Interactive Masterclass</h1>
+      <p>Covers Rules 1–21 from your textbook plus extra examples, live transformation demos, and an interactive quiz.</p>
+      <div class="topic-cards">
+        <div class="topic-card" onclick="goToSlide(1)">
+          <strong>1. Golden Swap &amp; Pronouns</strong>
+          <span>Rules 1–2 + Live Sentence Flipper</span>
+        </div>
+        <div class="topic-card" onclick="goToSlide(2)">
+          <strong>2. All 12 Tense Rules</strong>
+          <span>Rule 3 Formulas + Interactive Tense Explorer</span>
+        </div>
+        <div class="topic-card" onclick="goToSlide(4)">
+          <strong>3. Modals &amp; Double Objects</strong>
+          <span>Rules 4–5 + Retained Object Switcher</span>
+        </div>
+        <div class="topic-card" onclick="goToSlide(5)">
+          <strong>4. Imperative Sentences</strong>
+          <span>Rules 6–12 (Commands, Let, Please)</span>
+        </div>
+        <div class="topic-card" onclick="goToSlide(7)">
+          <strong>5. Interrogatives &amp; Quasi-Passive</strong>
+          <span>Rules 13–17 (Wh-words, Who, Sense Verbs)</span>
+        </div>
+        <div class="topic-card" onclick="goToSlide(11)">
+          <strong>6. Live MCQ Quiz Challenge</strong>
+          <span>Test students with instant scoring!</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: CORE FOUNDATION + LIVE FLIPPER (RULES 1 & 2) -->
+  <section class="slide" data-title="2. Golden Swap & Pronouns (Rules 1–2)">
+    <div class="slide-header">
+      <h2>The Golden Swap &amp; Pronoun Chart</h2>
+      <span class="slide-tag">Rules 1 &amp; 2</span>
+    </div>
+    <div class="grid-2">
+      <div class="box">
+        <h3>Interactive Sentence Flipper (Click to Toggle!)</h3>
+        <p style="font-size:0.86rem; color:var(--muted);">Click the button below to show students how Subject &amp; Object trade places:</p>
+        <div class="swap-stage">
+          <div id="swap-label" style="font-size:0.78rem; letter-spacing:1px; color:#93c5fd; font-weight:700;">ACTIVE VOICE</div>
+          <div class="blocks-row" id="swap-blocks">
+            <div class="word-block blk-sub">I<small>Subject</small></div>
+            <div class="word-block blk-verb">eat<small>Verb (V1)</small></div>
+            <div class="word-block blk-obj">rice.<small>Object</small></div>
+          </div>
+          <button onclick="flipSentence()" style="background:#f59e0b; color:#0f172a; border:none; padding:7px 16px; border-radius:8px; font-weight:700; cursor:pointer;">
+            🔄 Flip Active ↔ Passive
+          </button>
+        </div>
+        <div class="example-pair">
+          <div class="act"><span><span class="tag-a">Active</span> I eat rice.</span> <span class="tag-book">Book</span></div>
+          <div class="pas" onclick="this.classList.toggle('revealed')"><span class="pas-text"><span class="tag-p">Passive</span> Rice is eaten by me.</span></div>
+          <div class="act"><span><span class="tag-a">Active</span> She writes a letter.</span> <span class="tag-ai">Extra</span></div>
+          <div class="pas" onclick="this.classList.toggle('revealed')"><span class="pas-text"><span class="tag-p">Passive</span> A letter is written by her.</span></div>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>Pronoun Change Table (Click any row to test!)</h3>
+        <table>
+          <thead>
+            <tr><th>Active (Subject)</th><th>Passive (Object)</th><th>Quick Example</th></tr>
+          </thead>
+          <tbody>
+            <tr class="clickable-row" onclick="alert('I → me | Example: I help him → He is helped by me.')"><td><strong>I</strong></td><td><strong>me</strong></td><td>by me</td></tr>
+            <tr class="clickable-row" onclick="alert('We → us | Example: We love India → India is loved by us.')"><td><strong>We</strong></td><td><strong>us</strong></td><td>by us</td></tr>
+            <tr class="clickable-row" onclick="alert('You → you | Example: You did it → It was done by you.')"><td><strong>You</strong></td><td><strong>you</strong></td><td>by you</td></tr>
+            <tr class="clickable-row" onclick="alert('He → him | Example: He broke the cup → The cup was broken by him.')"><td><strong>He</strong></td><td><strong>him</strong></td><td>by him</td></tr>
+            <tr class="clickable-row" onclick="alert('She → her | Example: She sang a song → A song was sung by her.')"><td><strong>She</strong></td><td><strong>her</strong></td><td>by her</td></tr>
+            <tr class="clickable-row" onclick="alert('It → it | Example: It surprised me → I was surprised at it.')"><td><strong>It</strong></td><td><strong>it</strong></td><td>by/at it</td></tr>
+            <tr class="clickable-row" onclick="alert('They → them | Example: They won the match → The match was won by them.')"><td><strong>They</strong></td><td><strong>them</strong></td><td>by them</td></tr>
+          </tbody>
+        </table>
+        <div class="tip-box">
+          <strong>Rule 3 Golden Core:</strong> Passive voice <em>always</em> uses <strong>Be-verb + Past Participle (V3)</strong>.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: TENSE RULES TABLE WITH FILTER TABS (RULE 3) -->
+  <section class="slide" data-title="3. All 12 Tenses — Structure (Rule 3)">
+    <div class="slide-header">
+      <h2>Tense-Wise Verb Structures (Filter by Time)</h2>
+      <span class="slide-tag">Rule 3 (Part A)</span>
+    </div>
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="filterTenseTable('all', this)">All 12 Tenses</button>
+      <button class="tab-btn" onclick="filterTenseTable('present', this)">Present (1–4)</button>
+      <button class="tab-btn" onclick="filterTenseTable('past', this)">Past (5–8)</button>
+      <button class="tab-btn" onclick="filterTenseTable('future', this)">Future (9–12)</button>
+    </div>
+    <table id="tense-struct-table">
+      <thead>
+        <tr><th>#</th><th>Tense</th><th>Active Verb Form</th><th>Passive Verb Form</th></tr>
+      </thead>
+      <tbody>
+        <tr data-group="present"><td>1</td><td><strong>Present Indefinite</strong></td><td>V1 (Present form)</td><td><strong>am / is / are + V3</strong></td></tr>
+        <tr data-group="present"><td>2</td><td><strong>Present Continuous</strong></td><td>am / is / are + V-ing</td><td><strong>am / is / are + being + V3</strong></td></tr>
+        <tr data-group="present"><td>3</td><td><strong>Present Perfect</strong></td><td>have / has + V3</td><td><strong>have been / has been + V3</strong></td></tr>
+        <tr data-group="present"><td>4</td><td><strong>Present Perfect Continuous</strong></td><td>have / has been + V-ing</td><td><strong>have / has been + being + V3</strong></td></tr>
+        <tr data-group="past"><td>5</td><td><strong>Past Indefinite</strong></td><td>V2 (Past form)</td><td><strong>was / were + V3</strong></td></tr>
+        <tr data-group="past"><td>6</td><td><strong>Past Continuous</strong></td><td>was / were + V-ing</td><td><strong>was / were + being + V3</strong></td></tr>
+        <tr data-group="past"><td>7</td><td><strong>Past Perfect</strong></td><td>had + V3</td><td><strong>had been + V3</strong></td></tr>
+        <tr data-group="past"><td>8</td><td><strong>Past Perfect Continuous</strong></td><td>had been + V-ing</td><td><strong>had been + being + V3</strong></td></tr>
+        <tr data-group="future"><td>9</td><td><strong>Future Indefinite</strong></td><td>shall / will + V1</td><td><strong>shall be / will be + V3</strong></td></tr>
+        <tr data-group="future"><td>10</td><td><strong>Future Continuous</strong></td><td>shall / will be + V-ing</td><td><strong>shall / will be + being + V3</strong></td></tr>
+        <tr data-group="future"><td>11</td><td><strong>Future Perfect</strong></td><td>shall / will have + V3</td><td><strong>shall / will have been + V3</strong></td></tr>
+        <tr data-group="future"><td>12</td><td><strong>Future Perfect Continuous</strong></td><td>shall / will have been + V-ing</td><td><strong>shall / will have been + being + V3</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="tip-box">
+      <strong>Memory Hack:</strong> Every <em>Continuous</em> tense adds <strong>"being"</strong>, and every <em>Perfect</em> tense adds <strong>"been"</strong> before V3!
+    </div>
+  </section>
+
+  <!-- SLIDE 4: SAME VERB ACROSS ALL 12 TENSES -->
+  <section class="slide" data-title="4. One Verb Across 12 Tenses">
+    <div class="slide-header">
+      <h2>One Verb Across All 12 Tenses ("draw a picture")</h2>
+      <span class="slide-tag">Rule 3 (Part B — Textbook Chart)</span>
+    </div>
+    <table>
+      <thead>
+        <tr><th>Tense</th><th>Active Voice <span class="tag-book">Book</span></th><th>Passive Voice <span class="tag-book">Book</span></th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Present Indefinite</td><td>I draw a picture.</td><td>A picture <strong>is drawn</strong> by me.</td></tr>
+        <tr><td>Present Continuous</td><td>I am drawing a picture.</td><td>A picture <strong>is being drawn</strong> by me.</td></tr>
+        <tr><td>Present Perfect</td><td>I have drawn a picture.</td><td>A picture <strong>has been drawn</strong> by me.</td></tr>
+        <tr><td>Present Perfect Cont.</td><td>I have been drawing a picture.</td><td>A picture <strong>has been being drawn</strong> by me.</td></tr>
+        <tr><td>Past Indefinite</td><td>I drew a picture.</td><td>A picture <strong>was drawn</strong> by me.</td></tr>
+        <tr><td>Past Continuous</td><td>I was drawing a picture.</td><td>A picture <strong>was being drawn</strong> by me.</td></tr>
+        <tr><td>Past Perfect</td><td>I had drawn a picture.</td><td>A picture <strong>had been drawn</strong> by me.</td></tr>
+        <tr><td>Past Perfect Cont.</td><td>I had been drawing a picture.</td><td>A picture <strong>had been being drawn</strong> by me.</td></tr>
+        <tr><td>Future Indefinite</td><td>I shall draw a picture.</td><td>A picture <strong>will be drawn</strong> by me.</td></tr>
+        <tr><td>Future Continuous</td><td>I shall be drawing a picture.</td><td>A picture <strong>will be being drawn</strong> by me.</td></tr>
+        <tr><td>Future Perfect</td><td>I shall have drawn a picture.</td><td>A picture <strong>will have been drawn</strong> by me.</td></tr>
+        <tr><td>Future Perfect Cont.</td><td>I shall have been drawing a picture.</td><td>A picture <strong>will have been being drawn</strong> by me.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- SLIDE 5: MODAL VERBS & DOUBLE OBJECTS (RULES 4 & 5) -->
+  <section class="slide" data-title="5. Modal Verbs & Double Objects (Rules 4–5)">
+    <div class="slide-header">
+      <h2>Modal Verbs &amp; Double Objects</h2>
+      <span class="slide-tag">Rules 4 &amp; 5</span>
+    </div>
+    <div class="grid-2">
+      <div class="box">
+        <h3>Rule 4: Modal Auxiliary Verbs</h3>
+        <div class="formula">
+          Present/Future: Modal + be + V3<br>
+          Past Modal: Modal + have been + V3
+        </div>
+        <div class="example-pair">
+          <div class="act"><span><span class="tag-a">Active</span> I can sing a song.</span> <span class="tag-book">Book</span></div>
+          <div class="pas" onclick="this.classList.toggle('revealed')"><span class="pas-text"><span class="tag-p">Passive</span> A song <strong>can be sung</strong> by me.</span></div>
+          <div class="act"><span><span class="tag-a">Active</span> We must have obeyed our teachers.</span> <span class="tag-book">Book</span></div>
+          <div class="pas" onclick="this.classList.toggle('revealed')"><span class="pas-text"><span class="tag-p">Passive</span> Our teachers <strong>must have been obeyed</strong>.</span></div>
+          <div class="act"><span><span class="tag-a">Active</span> We ought to help the downtrodden.</span> <span class="tag-book">Book</span></div>
+          <div class="pas" onclick="this.classList.toggle('revealed')"><span class="pas-text"><span class="tag-p">Passive</span> The downtrodden <strong>ought to be helped</strong> by us.</span></div>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>Rule 5: Double Objects (Retained Object)</h3>
+        <p style="font-size:0.86rem; color:var(--muted);">Make <strong>either</strong> object the subject; the remaining object is called the <strong>Retained Object</strong>.</p>
+        <div class="formula">Obj 1 + Aux + V3 + Obj 2 (Retained) + by + Sub</div>
+        <div class="example-pair">
+          <div class="act"><span><span class="tag-a">Active</span> I give you a pen.</span> <span class="tag-book">Book</span></div>
+          <div class="pas" onclick="this.classList.toggle('revealed')"><span class="pas-text"><span class="tag-p">Passive 1</span> You are given <u>a pen</u> by me.</span></div>
+          <div class="pas" onclick="this.classList.toggle('revealed')"><span class="pas-text"><span class="tag-p">Passive 2</span> A pen is given <u>to you</u> by me.</span></div>
+          <div class="act"><span><span class="tag-a">Active</span> Mr. Roy teaches us English.</span> <span class="tag-ai">Extra</span></div>
+          <div class="pas" onclick="this.classList.toggle('revealed')"><span class="pas-text"><span class="tag-p">Passive</span> We are taught <u>English</u> by Mr. Roy.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: IMPERATIVE SENTENCES PART 1 (RULES 6, 7, 8, 9) -->
+  <section class="slide" data-title="6. Imperative Sentences — Part 1 (Rules 6–9)">
+    <div class="slide-header">
+      <h2>Imperative Sentences: Commands &amp; Advice</h2>
+      <span class="slide-tag">Rules 6, 7, 8 &amp; 9</span>
+    </div>
+    <div class="grid-2">
+      <div class="box">
+        <h3>Rule 6: Starting with Main Verb</h3>
+        <div class="formula">Let + Object + be + V3</div>
+        <div class="example-pair">
+          <div class="act"><span><span class="tag-a">Active</span> Do it.</span> <span class="tag-book">Book</span></div>
+          <div class="pas" onclick="this.classList.toggle('revealed')"><span class="pas-text"><span class="tag-p">Passive</span> <strong>Let</strong> it <strong>be done</strong>.</span></div>
+          <div class="act"><span><span class="tag-a">Active</span> Take out your pen.</span> <span class="tag-book">Book</span></div>
+          <div class="pas" onclick="this.classList.toggle('revealed')"><span class="pas-text"><span class="tag-p">Passive</span> <strong>Let</strong> your pen <strong>be taken out</strong>.</span></div>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>Rule 7: Starting with "Do not"</h3>
+        <div class="formula">Let not + Object + be + V3</div>
+        <div class="example-pair">
+          <div class="act"><span><span class="tag-a">Active</span> Do not do it.</span> <span class="tag-book">Book</span></div>
+          <div class="pas" onclick="this.classList.toggle('revealed')"><span class="pas-text"><span class="tag-p">Passive</span> <strong>Let not</strong> it <strong>be done</strong>.</span></div>
+          <div class="act"><span><span class="tag-a">Active</span> Do not waste time.</span> <span class="tag-ai">Extra</span></div>
+          <div class="pas" onclick="this.classList.toggle('revealed')"><span class="pas-text"><span class="tag-p">Passive</span> <strong>Let not</strong> time <strong>be wasted</strong>.</span></div>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>Rule 8: Starting with "Never"</h3>
+        <div class="formula">Let never + Object + be + V3</div>
+        <div class="example-pair">
+          <div class="act"><span><span class="tag-a">Active</span> Never tell a lie.</span> <span class="tag-book">Book</span></div>
+          <div class="pas" onclick="this.classList.toggle('revealed')"><span class="pas-text"><span class="tag-p">Passive</span> <strong>Let never</strong> a lie <strong>be told</strong>.</span></div>
+          <div class="act"><span><span class="tag-a">Active</span> Never insult the poor.</span> <span class="tag-ai">Extra</span></div>
+          <div class="pas" onclick="this.classList.toggle('revealed')"><span class="pas-text"><span class="tag-p">Passive</span> <strong>Let never</strong> the poor <strong>be insulted</strong>.</span></div>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>Rule 9: Starting with "Always"</h3>
+        <div class="formula">Let + Object + be + V3 + always</div>
+        <div class="example-pair">
+          <div class="act"><span><span class="tag-a">Active</span> Always speak the truth.</span> <span class="tag-book">Book</span></div>
+          <div class="pas" onclick="this.classList.toggle('revealed')"><span class="pas-text"><span class="tag-p">Passive</span> <strong>Let</strong> the truth <strong>be spoken always</strong>.</span></div>
+          <div class="act"><span><span class="tag-a">Active</span> Always help the needy.</span> <span class="tag-ai">Extra</span></div>
+          <div class="pas" onclick="this.classList.toggle('revealed')"><span class="pas-text"><span class="tag-p">Passive</span> <strong>Let</strong> the needy <strong>be helped always</strong>.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: IMPERATIVE SENTENCES PART 2 (RULES 10, 11, 12 & INTRANSITIVE) -->
+  <section class="slide" data-title="7. Imperative Sentences — Part 2 (Rules 10–12)">
+    <div class="slide-header">
+      <h2>Imperatives: Requests, "Let" &amp; Intransitive Verbs</h2>
+      <span class="slide-tag">Rules 10, 11, 12 &amp; Tips</span>
+    </div>
+    <div class="grid-2">
+      <div class="box">
+        <h3>Rules 10 &amp; 11: "Please" / "Kindly"</h3>
+        <div class="formula">You are requested to + rest of sentence</div>
+        <div class="example-pair">
+          <div class="act"><span><span class="tag-a">Active</span> Please go there.</span> <span class="tag-book">Book</span></div>
+          <div class="pas" onclick="this.classList.toggle('revealed')"><span class="pas-text"><span class="tag-p">Passive</span> <strong>You are requested to</strong> go there.</span></div>
+          <div class="act"><span><span class="tag-a">Active</span> Kindly open the door.</span> <span class="tag-book">Book</span></div>
+          <div class="pas" onclick="this.classList.toggle('revealed')"><span class="pas-text"><span class="tag-p">Passive</span> <strong>You are requested to</strong> open the door.</span></div>
+          <div class="act"><span><span class="tag-a">Active</span> Please lend me your notes.</span> <span class="tag-ai">Extra</span></div>
+          <div class="pas" onclick="this.classList.toggle('revealed')"><span class="pas-text"><span class="tag-p">Passive</span> <strong>You are requested to</strong> lend me your notes.</span></div>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>Rule 12: Starting with "Let + Person"</h3>
+        <div class="formula">Let + Object + be + V3 + by + Person</div>
+        <div class="example-pair">
+          <div class="act"><span><span class="tag-a">Active</span> Let me write a letter.</span> <span class="tag-book">Book</span></div>
+          <div class="pas" onclick="this.classList.toggle('revealed')"><span class="pas-text"><span class="tag-p">Passive</span> <strong>Let</strong> a letter <strong>be written by me</strong>.</span></div>
+          <div class="act"><span><span class="tag-a">Active</span> Let him finish the work.</span> <span class="tag-ai">Extra</span></div>
+          <div class="pas" onclick="this.classList.toggle('revealed')"><span class="pas-text"><span class="tag-p">Passive</span> <strong>Let</strong> the work <strong>be finished by him</strong>.</span></div>
+        </div>
+        <div class="tip-box">
+          <strong>Intransitive Imperatives (No Object):</strong><br>
+          <strong>Active:</strong> Go there. <span class="tag-book">Book</span> → <strong>Passive:</strong> You are advised to go there.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: INTERROGATIVE SENTENCES (RULES 13 & 14) -->
+  <section class="slide" data-title="8. Interrogative Sentences (Rules 13–14)">
+    <div class="slide-header">
+      <h2>Interrogative Sentences (Yes/No &amp; Wh-Questions)</h2>
+      <span class="slide-tag">Rules 13 &amp; 14</span>
+    </div>
+    <div class="grid-2">
+      <div class="box">
+        <h3>Rule 13: Yes/No Questions</h3>
+        <div class="formula">Auxiliary Verb + New Subject + V3 + by + Agent?</div>
+        <div class="example-pair">
+          <div class="act"><span><span class="tag-a">Active</span> Do you see the bird?</span> <span class="tag-book">Book</span></div>
+          <div class="pas" onclick="this.classList.toggle('revealed')"><span class="pas-text"><span class="tag-p">Passive</span> <strong>Is</strong> the bird <strong>seen</strong> by you?</span></div>
+          <div class="act"><span><span class="tag-a">Active</span> Did you watch the match?</span> <span class="tag-book">Book</span></div>
+          <div class="pas" onclick="this.classList.toggle('revealed')"><span class="pas-text"><span class="tag-p">Passive</span> <strong>Was</strong> the match <strong>watched</strong> by you?</span></div>
+          <div class="act"><span><span class="tag-a">Active</span> Have you bought a pen?</span> <span class="tag-book">Book</span></div>
+          <div class="pas" onclick="this.classList.toggle('revealed')"><span class="pas-text"><span class="tag-p">Passive</span> <strong>Has</strong> a pen <strong>been bought</strong> by you?</span></div>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>Rule 14: Wh-Questions &amp; "Who"</h3>
+        <div class="formula">Wh-word (or By whom) + Aux + Subject + V3?</div>
+        <div class="example-pair">
+          <div class="act"><span><span class="tag-a">Active</span> When will you do it?</span> <span class="tag-book">Book</span></div>
+          <div class="pas" onclick="this.classList.toggle('revealed')"><span class="pas-text"><span class="tag-p">Passive</span> <strong>When</strong> will it be done by you?</span></div>
+          <div class="act"><span><span class="tag-a">Active</span> Who did this?</span> <span class="tag-book">Book</span></div>
+          <div class="pas" onclick="this.classList.toggle('revealed')"><span class="pas-text"><span class="tag-p">Passive</span> <strong>By whom</strong> was this done?</span></div>
+          <div class="act"><span><span class="tag-a">Active</span> Who taught you English?</span> <span class="tag-book">Book</span></div>
+          <div class="pas" onclick="this.classList.toggle('revealed')"><span class="pas-text"><span class="tag-p">Passive</span> <strong>By whom</strong> were you taught English?</span></div>
+          <div class="act"><span><span class="tag-a">Active</span> Why did your father rebuke you?</span> <span class="tag-book">Book</span></div>
+          <div class="pas" onclick="this.classList.toggle('revealed')"><span class="pas-text"><span class="tag-p">Passive</span> <strong>Why</strong> were you rebuked by your father?</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 9: QUASI-PASSIVE VOICE (RULES 15, 16, 17) -->
+  <section class="slide" data-title="9. Quasi-Passive Voice (Rules 15–17)">
+    <div class="slide-header">
+      <h2>Quasi-Passive Voice (Active in Form, Passive in Meaning)</h2>
+      <span class="slide-tag">Rules 15, 16 &amp; 17</span>
+    </div>
+    <div class="grid-3">
+      <div class="box">
+        <h3>Rule 15: With Complement (Method 1)</h3>
+        <div class="formula">Sub + Aux + Adj + when + it/they + Aux + V3</div>
+        <div class="example-pair">
+          <div class="act"><span><span class="tag-a">Active</span> Honey tastes sweet.</span> <span class="tag-book">Book</span></div>
+          <div class="pas" onclick="this.classList.toggle('revealed')"><span class="pas-text"><span class="tag-p">Passive</span> Honey is sweet <strong>when it is tasted</strong>.</span></div>
+          <div class="act"><span><span class="tag-a">Active</span> Rice sells cheap.</span> <span class="tag-book">Book</span></div>
+          <div class="pas" onclick="this.classList.toggle('revealed')"><span class="pas-text"><span class="tag-p">Passive</span> Rice is cheap <strong>when it is sold</strong>.</span></div>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>Rule 16: Without Complement</h3>
+        <div class="formula">Sub + Aux + being + V3</div>
+        <div class="example-pair">
+          <div class="act"><span><span class="tag-a">Active</span> The drums are beating.</span> <span class="tag-book">Book</span></div>
+          <div class="pas" onclick="this.classList.toggle('revealed')"><span class="pas-text"><span class="tag-p">Passive</span> The drums <strong>are being beaten</strong>.</span></div>
+          <div class="act"><span><span class="tag-a">Active</span> The cow is milking.</span> <span class="tag-book">Book</span></div>
+          <div class="pas" onclick="this.classList.toggle('revealed')"><span class="pas-text"><span class="tag-p">Passive</span> The cow <strong>is being milked</strong>.</span></div>
+          <div class="act"><span><span class="tag-a">Active</span> The house is building.</span> <span class="tag-ai">Extra</span></div>
+          <div class="pas" onclick="this.classList.toggle('revealed')"><span class="pas-text"><span class="tag-p">Passive</span> The house <strong>is being built</strong>.</span></div>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>Rule 17: With Complement (Method 2)</h3>
+        <div class="formula">Sub + Aux + V3 + Adjective</div>
+        <div class="example-pair">
+          <div class="act"><span><span class="tag-a">Active</span> The flower smells sweet.</span> <span class="tag-book">Book</span></div>
+          <div class="pas" onclick="this.classList.toggle('revealed')"><span class="pas-text"><span class="tag-p">Passive</span> The flower <strong>is smelt sweet</strong>. (or <em>sweet when it is smelt</em>)</span></div>
+          <div class="act"><span><span class="tag-a">Active</span> The surface of the box feels rough.</span> <span class="tag-book">Book</span></div>
+          <div class="pas" onclick="this.classList.toggle('revealed')"><span class="pas-text"><span class="tag-p">Passive</span> The surface of the box is rough <strong>when it is felt</strong>.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 10: SIMPLE, COMPLEX & COMPOUND SENTENCES (RULES 18, 19, 20) -->
+  <section class="slide" data-title="10. Simple, Complex & Compound (Rules 18–20)">
+    <div class="slide-header">
+      <h2>Simple, Complex &amp; Compound Sentences</h2>
+      <span class="slide-tag">Rules 18, 19 &amp; 20</span>
+    </div>
+    <div class="grid-3">
+      <div class="box">
+        <h3>Rule 18: Simple Sentence</h3>
+        <p style="font-size:0.84rem; color:var(--muted);">Change <strong>only one</strong> transitive verb (avoid Double Passive).</p>
+        <div class="example-pair">
+          <div class="act"><span><span class="tag-a">Active</span> We proposed to hold a meeting.</span> <span class="tag-book">Book</span></div>
+          <div class="pas" onclick="this.classList.toggle('revealed')"><span class="pas-text"><span class="tag-p">Passive</span> <strong>It was proposed by us</strong> to hold a meeting.</span></div>
+          <div class="act"><span><span class="tag-a">Active</span> He decided to sell the car.</span> <span class="tag-ai">Extra</span></div>
+          <div class="pas" onclick="this.classList.toggle('revealed')"><span class="pas-text"><span class="tag-p">Passive</span> <strong>It was decided by him</strong> to sell the car.</span></div>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>Rule 19: Complex Sentence</h3>
+        <p style="font-size:0.84rem; color:var(--muted);">Convert <strong>both</strong> Principal and Subordinate clauses.</p>
+        <div class="example-pair">
+          <div class="act"><span><span class="tag-a">Active</span> We know that Columbus discovered America.</span> <span class="tag-book">Book</span></div>
+          <div class="pas" onclick="this.classList.toggle('revealed')"><span class="pas-text"><span class="tag-p">Passive</span> <strong>It is known to us</strong> that America <strong>was discovered by Columbus</strong>.</span></div>
+          <div class="act"><span><span class="tag-a">Active</span> People say that he is a cheat.</span> <span class="tag-book">Book</span></div>
+          <div class="pas" onclick="this.classList.toggle('revealed')"><span class="pas-text"><span class="tag-p">Passive</span> <strong>It is said</strong> that he is a cheat.</span></div>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>Rule 20: Compound Sentence</h3>
+        <p style="font-size:0.84rem; color:var(--muted);">Convert <strong>both clauses</strong> separately across the conjunction.</p>
+        <div class="example-pair">
+          <div class="act"><span><span class="tag-a">Active</span> I like football but my brother likes cricket.</span> <span class="tag-book">Book</span></div>
+          <div class="pas" onclick="this.classList.toggle('revealed')"><span class="pas-text"><span class="tag-p">Passive</span> <strong>Football is liked by me</strong> but <strong>cricket is liked by my brother</strong>.</span></div>
+          <div class="act"><span><span class="tag-a">Active</span> She wrote the script and he directed the play.</span> <span class="tag-ai">Extra</span></div>
+          <div class="pas" onclick="this.classList.toggle('revealed')"><span class="pas-text"><span class="tag-p">Passive</span> <strong>The script was written by her</strong> and <strong>the play was directed by him</strong>.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 11: SPECIAL PREPOSITIONS & EXCEPTIONS (RULE 21) -->
+  <section class="slide" data-title="11. Prepositions Instead of 'By' (Rule 21)">
+    <div class="slide-header">
+      <h2>Special Prepositions Instead of "By" &amp; Exceptions</h2>
+      <span class="slide-tag">Rule 21</span>
+    </div>
+    <div class="grid-2">
+      <div class="box">
+        <h3>Verbs Taking at / in / to / with</h3>
+        <table>
+          <thead>
+            <tr><th>Prep.</th><th>Verbs (Past Participle)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>at</strong></td><td>surprised, shocked, alarmed, amazed, offended, hurt, annoyed (at something), startled, vexed, astonished</td></tr>
+            <tr><td><strong>in</strong></td><td>contained, included, interested, embodied, engulfed</td></tr>
+            <tr><td><strong>to</strong></td><td>known, obliged, married, devoted</td></tr>
+            <tr><td><strong>with</strong></td><td>annoyed (with someone), pleased, satisfied, disgusted, impressed, decorated, filled</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="box">
+        <h3>Textbook &amp; Extra Examples</h3>
+        <div class="example-pair">
+          <div class="act"><span><span class="tag-a">Active</span> We know Mr. Das.</span> <span class="tag-book">Book</span></div>
+          <div class="pas" onclick="this.classList.toggle('revealed')"><span class="pas-text"><span class="tag-p">Passive</span> Mr. Das is <strong>known to</strong> us.</span></div>
+          <div class="act"><span><span class="tag-a">Active</span> Circumstances obliged her to go.</span> <span class="tag-book">Book</span></div>
+          <div class="pas" onclick="this.classList.toggle('revealed')"><span class="pas-text"><span class="tag-p">Passive</span> She was <strong>obliged to</strong> go.</span></div>
+          <div class="act"><span><span class="tag-a">Active</span> His behavior surprised me.</span> <span class="tag-ai">Extra</span></div>
+          <div class="pas" onclick="this.classList.toggle('revealed')"><span class="pas-text"><span class="tag-p">Passive</span> I was <strong>surprised at</strong> his behavior.</span></div>
+          <div class="act"><span><span class="tag-a">Active</span> It is time to do his work.</span> <span class="tag-book">Book</span></div>
+          <div class="pas" onclick="this.classList.toggle('revealed')"><span class="pas-text"><span class="tag-p">Passive</span> It is time <strong>for his work to be done</strong>.</span></div>
+          <div class="act"><span><span class="tag-a">Active</span> Someone has stolen my mobile phone.</span> <span class="tag-book">Book</span></div>
+          <div class="pas" onclick="this.classList.toggle('revealed')"><span class="pas-text"><span class="tag-p">Passive</span> My mobile phone <strong>has been stolen</strong>. (Omit vague agent)</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 12: INTERACTIVE LIVE MCQ QUIZ -->
+  <section class="slide" data-title="12. Live Interactive MCQ Quiz">
+    <div class="slide-header">
+      <h2>Live Classroom MCQ Quiz (Textbook + Extra Drills)</h2>
+      <span class="slide-tag" id="quiz-score-badge">Score: 0 / 6</span>
+    </div>
+    <div class="quiz-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <span id="q-number" style="font-weight:700; color:var(--primary);">Question 1 of 6</span>
+        <span id="q-source" class="tag-book">Textbook Exercise Q1</span>
+      </div>
+      <div id="q-prompt" style="font-size:1.22rem; font-weight:700; color:#0f172a; padding:12px; background:#eff6ff; border-radius:9px; border-left:4px solid #2563eb;">
+        Ram was singing a beautiful song for his mother.
+      </div>
+      <div class="quiz-options" id="q-options"></div>
+      <div id="q-feedback" style="margin-top:12px; font-weight:600; min-height:24px;"></div>
+      <div style="margin-top:14px; display:flex; justify-content:space-between;">
+        <button class="nav-btn" style="background:#475569;" onclick="resetQuiz()">↺ Restart Quiz</button>
+        <button class="nav-btn" id="next-q-btn" onclick="nextQuestion()">Next Question →</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <select id="slide-jump" onchange="goToSlide(parseInt(this.value, 10))"></select>
+  <div class="controls">
+    <button class="nav-btn" id="prev-btn" onclick="changeSlide(-1)">← Previous</button>
+    <span id="slide-counter">1 / 12</span>
+    <button class="nav-btn" id="next-btn" onclick="changeSlide(1)">Next →</button>
+  </div>
+</footer>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const counter = document.getElementById('slide-counter');
+  const prevBtn = document.getElementById('prev-btn');
+  const nextBtn = document.getElementById('next-btn');
+  const jumpSelect = document.getElementById('slide-jump');
+  const progressBar = document.getElementById('progress-bar');
+  let current = 0;
+
+  slides.forEach((s, i) => {
+    const opt = document.createElement('option');
+    opt.value = i;
+    opt.textContent = s.getAttribute('data-title') || `Slide ${i + 1}`;
+    jumpSelect.appendChild(opt);
+  });
+
+  function updateUI() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    counter.textContent = `${current + 1} / ${slides.length}`;
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === slides.length - 1;
+    jumpSelect.value = current;
+    progressBar.style.width = `${((current + 1) / slides.length) * 100}%`;
+  }
+
+  function changeSlide(dir) {
+    const next = current + dir;
+    if (next >= 0 && next < slides.length) {
+      current = next;
+      updateUI();
+    }
+  }
+
+  function goToSlide(idx) {
+    current = idx;
+    updateUI();
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') changeSlide(1);
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') changeSlide(-1);
+  });
+
+  /* Teacher Blur Mode */
+  function toggleTeacherMode() {
+    const isHidden = document.body.classList.toggle('hide-passives');
+    const btn = document.getElementById('teacher-mode-btn');
+    document.querySelectorAll('.pas').forEach(el => el.classList.remove('revealed'));
+    if (isHidden) {
+      btn.textContent = '👁️ Teacher Quiz Mode: ON';
+      btn.classList.add('active-mode');
+    } else {
+      btn.textContent = '🙈 Teacher Quiz Mode: OFF';
+      btn.classList.remove('active-mode');
+    }
+  }
+
+  /* Live Sentence Flipper on Slide 2 */
+  let flipped = false;
+  function flipSentence() {
+    flipped = !flipped;
+    const label = document.getElementById('swap-label');
+    const blocks = document.getElementById('swap-blocks');
+    if (!flipped) {
+      label.textContent = 'ACTIVE VOICE';
+      label.style.color = '#93c5fd';
+      blocks.innerHTML = `
+        <div class="word-block blk-sub">I<small>Subject</small></div>
+        <div class="word-block blk-verb">eat<small>Verb (V1)</small></div>
+        <div class="word-block blk-obj">rice.<small>Object</small></div>
+      `;
+    } else {
+      label.textContent = 'PASSIVE VOICE';
+      label.style.color = '#6ee7b7';
+      blocks.innerHTML = `
+        <div class="word-block blk-obj">Rice<small>New Subject</small></div>
+        <div class="word-block blk-verb">is eaten<small>Be + V3</small></div>
+        <div class="word-block blk-sub">by me.<small>by + Object</small></div>
+      `;
+    }
+  }
+
+  /* Tense Filter Tabs on Slide 3 */
+  function filterTenseTable(group, btnEl) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btnEl.classList.add('active');
+    document.querySelectorAll('#tense-struct-table tbody tr').forEach(row => {
+      if (group === 'all' || row.getAttribute('data-group') === group) {
+        row.style.display = '';
+      } else {
+        row.style.display = 'none';
+      }
+    });
+  }
+
+  /* Interactive MCQ Quiz on Slide 12 */
+  const quizData = [
+    {
+      source: 'Textbook Exercise Q1',
+      q: 'Ram was singing a beautiful song for his mother.',
+      options: [
+        'A beautiful song was being sung by Ram for his mother.',
+        'A beautiful song was sang by Ram for his mother.',
+        'A beautiful song was sung by Ram for his mother.',
+        'A beautiful song is being sung by Ram for his mother.'
+      ],
+      answer: 0,
+      explain: 'Past Continuous (was singing) → was/were + being + V3 (was being sung).'
+    },
+    {
+      source: 'Textbook Exercise Q2',
+      q: 'Please guide me.',
+      options: [
+        'You were requested to guide me.',
+        'You are requested to guide me.',
+        'You have been requested to guide me.',
+        'Let me be guided please.'
+      ],
+      answer: 1,
+      explain: 'Imperative starting with "Please" becomes "You are requested to + V1".'
+    },
+    {
+      source: 'Textbook Table (Page 57)',
+      q: 'Who gave you the pen?',
+      options: [
+        'Who was given you the pen?',
+        'By whom was you given the pen?',
+        'By whom were you given the pen?',
+        'Whom were you given the pen by?'
+      ],
+      answer: 2,
+      explain: '"Who" changes to "By whom", and "you" takes the plural past auxiliary "were".'
+    },
+    {
+      source: 'Textbook Table (Page 60)',
+      q: 'We know Mr. Das.',
+      options: [
+        'Mr. Das is known by us.',
+        'Mr. Das is known to us.',
+        'Mr. Das was known to us.',
+        'Mr. Das is known with us.'
+      ],
+      answer: 1,
+      explain: 'Rule 21: "Known" is always followed by the preposition "to" instead of "by".'
+    },
+    {
+      source: 'Extra Classroom Drill',
+      q: 'Smoke filled the room.',
+      options: [
+        'The room was filled by smoke.',
+        'The room was filled at smoke.',
+        'The room was filled with smoke.',
+        'The room is filled with smoke.'
+      ],
+      answer: 2,
+      explain: 'Rule 21: "Filled" takes the preposition "with" in passive voice.'
+    },
+    {
+      source: 'Textbook Table (Page 58)',
+      q: 'Honey tastes sweet.',
+      options: [
+        'Honey is tasted sweet by us.',
+        'Honey was sweet when tasted.',
+        'Honey is sweet when it is tasted.',
+        'Sweet is tasted by honey.'
+      ],
+      answer: 2,
+      explain: 'Rule 15 (Quasi-Passive with Complement): Sub + is/are + Adj + when + it/they + is/are + V3.'
+    }
+  ];
+
+  let qIdx = 0;
+  let score = 0;
+  let answered = false;
+
+  function renderQuestion() {
+    answered = false;
+    const item = quizData[qIdx];
+    document.getElementById('q-number').textContent = `Question ${qIdx + 1} of ${quizData.length}`;
+    document.getElementById('q-source').textContent = item.source;
+    document.getElementById('q-prompt').textContent = item.q;
+    document.getElementById('q-feedback').textContent = '';
+    const optContainer = document.getElementById('q-options');
+    optContainer.innerHTML = '';
+
+    item.options.forEach((optText, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'opt-btn';
+      btn.textContent = `${String.fromCharCode(65 + idx)}. ${optText}`;
+      btn.onclick = () => checkAnswer(idx, btn);
+      optContainer.appendChild(btn);
+    });
+
+    document.getElementById('next-q-btn').textContent =
+      qIdx === quizData.length - 1 ? 'Finish Quiz 🎉' : 'Next Question →';
+  }
+
+  function checkAnswer(selectedIdx, btnEl) {
+    if (answered) return;
+    answered = true;
+    const item = quizData[qIdx];
+    const allBtns = document.querySelectorAll('.opt-btn');
+    allBtns.forEach(b => b.disabled = true);
+
+    const fb = document.getElementById('q-feedback');
+    if (selectedIdx === item.answer) {
+      btnEl.classList.add('correct');
+      score++;
+      document.getElementById('quiz-score-badge').textContent = `Score: ${score} / ${quizData.length}`;
+      fb.style.color = '#047857';
+      fb.textContent = `✅ Correct! ${item.explain}`;
+    } else {
+      btnEl.classList.add('wrong');
+      allBtns[item.answer].classList.add('correct');
+      fb.style.color = '#b91c1c';
+      fb.textContent = `❌ Not quite. ${item.explain}`;
+    }
+  }
+
+  function nextQuestion() {
+    if (qIdx < quizData.length - 1) {
+      qIdx++;
+      renderQuestion();
+    } else {
+      document.getElementById('q-prompt').textContent = `🎉 Quiz Complete! Final Score: ${score} out of ${quizData.length}`;
+      document.getElementById('q-options').innerHTML = '';
+      document.getElementById('q-feedback').style.color = '#1e3a8a';
+      document.getElementById('q-feedback').textContent = 'Click "Restart Quiz" below to run another round with your students!';
+    }
+  }
+
+  function resetQuiz() {
+    qIdx = 0;
+    score = 0;
+    document.getElementById('quiz-score-badge').textContent = `Score: 0 / ${quizData.length}`;
+    renderQuestion();
+  }
+
+  renderQuestion();
+  updateUI();
+</script>
+</body>
+</html>
